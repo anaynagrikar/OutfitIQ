@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OutfitIQ - AI Outfit Probability</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="badge">
+                <span>👗</span>
+                <span>OutfitIQ</span>
+            </div>
+            <h1>Outfit Probability</h1>
+            <p class="subtitle">Drop your look — get an AI confidence score instantly</p>
+        </div>
+
+        <!-- Upload Area -->
+        <div class="upload-wrapper">
+            <div id="dropzone" class="dropzone">
+                <div id="upload-prompt">
+                    <div class="icon">📸</div>
+                    <div class="main-text">Drop outfit photo here</div>
+                    <div class="sub-text">or tap to browse</div>
+                </div>
+                <img id="preview-img" alt="outfit" style="display: none;" />
+                <div id="change-tag" class="change-tag" style="display: none;">Tap to change</div>
+            </div>
+            <input type="file" id="file-input" accept="image/*" style="display: none;" />
+        </div>
+
+        <!-- Action Button -->
+        <div class="btn-wrapper">
+            <button id="analyze-btn" style="display: none;">Check Outfit →</button>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner">✨</div>
+            <div>Analyzing your outfit…</div>
+        </div>
+
+        <!-- Error -->
+        <div id="error-box" class="error-box" style="display: none;"></div>
+
+        <!-- Results Section -->
+        <div id="result-container" class="result-container" style="display: none;">
+            <!-- Score Card -->
+            <div class="card center-card">
+                <div id="res-vibe" class="vibe-badge"></div>
+                <div class="svg-wrapper">
+                    <svg width="160" height="160" viewBox="0 0 160 160">
+                        <circle cx="80" cy="80" r="65" fill="none" stroke="#2A2A4A" stroke-width="10" />
+                        <circle id="arc-progress" cx="80" cy="80" r="65" fill="none" stroke="#00D4AA" stroke-width="10" stroke-dasharray="408.4" stroke-dashoffset="408.4" stroke-linecap="round" transform="rotate(-90 80 80)" />
+                        <text id="arc-text" x="80" y="75" text-anchor="middle" fill="#F5F0E8" font-size="26" font-weight="700" font-family="system-ui">0%</text>
+                        <text x="80" y="97" text-anchor="middle" fill="#8892A4" font-size="11" font-family="system-ui" letter-spacing="2">CONFIDENCE</text>
+                    </svg>
+                </div>
+                <p id="res-verdict" class="verdict-text"></p>
+            </div>
+
+            <!-- Breakdown -->
+            <div class="card">
+                <div class="section-title">Category Breakdown</div>
+                <div id="scores-list"></div>
+            </div>
+
+            <!-- Tips -->
+            <div class="card">
+                <div class="section-title">Style Tips</div>
+                <div id="tips-list"></div>
+            </div>
+
+            <button id="reset-btn" class="reset-btn">Try another outfit</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
